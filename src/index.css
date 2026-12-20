@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --color-background: var(--md-sys-color-background);
+  --color-on-background: var(--md-sys-color-on-background);
+  --color-surface: var(--md-sys-color-surface);
+  --color-surface-dim: var(--md-sys-color-surface-dim);
+  --color-surface-bright: var(--md-sys-color-surface-bright);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-surface-variant: var(--md-sys-color-surface-variant);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+
+  --color-primary: var(--md-sys-color-primary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+
+  --color-secondary: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+
+  --color-inverse-surface: var(--md-sys-color-inverse-surface);
+  --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --color-inverse-primary: var(--md-sys-color-inverse-primary);
+
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
+
+  --radius-xs: var(--md-sys-shape-corner-extra-small);
+  --radius-sm: var(--md-sys-shape-corner-small);
+  --radius-md: var(--md-sys-shape-corner-medium);
+  --radius-lg: var(--md-sys-shape-corner-large);
+  --radius-lg-inc: var(--md-sys-shape-corner-large-increased);
+  --radius-xl: var(--md-sys-shape-corner-extra-large);
+  --radius-xl-inc: var(--md-sys-shape-corner-extra-large-increased);
+  --radius-2xl: var(--md-sys-shape-corner-extra-extra-large);
+
+  --font-sans: var(--md-ref-typeface-plain);
+  --font-display: var(--md-ref-typeface-brand);
+  --font-mono: var(--md-ref-typeface-mono);
+}
+
+@layer base {
+  html {
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-ref-typeface-plain);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  /*
+   * Restore official @material/web :host button padding clobbered by Tailwind v4 preflight
+   * (outer author `* { padding: 0 }` overrides Shadow DOM `:host { padding }` per CSS Scoping).
+   */
+  md-filled-button,
+  md-filled-tonal-button,
+  md-outlined-button,
+  md-elevated-button {
+    min-height: 40px;
+    padding-block: 10px;
+    padding-inline: 24px;
+  }
+
+  md-filled-button[has-icon],
+  md-filled-tonal-button[has-icon],
+  md-outlined-button[has-icon],
+  md-elevated-button[has-icon] {
+    padding-inline-start: 16px;
+    padding-inline-end: 24px;
+  }
+
+  md-text-button {
+    min-height: 40px;
+    padding-block: 10px;
+    padding-inline: 12px;
+  }
+
+  md-text-button[has-icon] {
+    padding-inline-start: 12px;
+    padding-inline-end: 16px;
+  }
+
+  /* Allow md-slider to fit compact containers cleanly */
+  md-slider {
+    min-inline-size: 0;
+    width: 100%;
+  }
+}
+
+/* Material Symbols Rounded axes for <md-icon> */
+md-icon {
+  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+  transition: font-variation-settings 200ms cubic-bezier(0.2, 0, 0, 1);
+  user-select: none;
+}
+
+md-icon[filled],
+md-icon[data-filled='true'] {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Expressive Emphasized Typescale roles */
+.md-typescale-display-emphasized {
+  font-family: var(--md-ref-typeface-brand);
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  font-weight: 760;
+  font-variation-settings: 'opsz' 72, 'wdth' 106, 'wght' 760;
+}
+
+.md-typescale-headline-emphasized {
+  font-family: var(--md-ref-typeface-brand);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  font-weight: 680;
+  font-variation-settings: 'opsz' 48, 'wdth' 103, 'wght' 680;
+}
+
+.md-typescale-title-medium-emphasized {
+  font-family: var(--md-ref-typeface-plain);
+  font-size: 1rem;
+  line-height: 1.38;
+  letter-spacing: 0.008em;
+  font-weight: 640;
+  font-variation-settings: 'opsz' 24, 'wght' 640;
+}
+
+.md-typescale-label-large-emphasized {
+  font-family: var(--md-ref-typeface-plain);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  letter-spacing: 0.008em;
+  font-weight: 640;
+  font-variation-settings: 'opsz' 16, 'wght' 640;
+}
+
+.md-typescale-label-medium-emphasized {
+  font-family: var(--md-ref-typeface-plain);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  font-weight: 650;
+  font-variation-settings: 'opsz' 14, 'wght' 650;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Tonal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 9999px;
+}
+
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}

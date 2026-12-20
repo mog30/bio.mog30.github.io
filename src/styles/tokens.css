@@ -1,0 +1,99 @@
+/*
+ * Official Material Web (`@material/web`) + Material 3 Expressive Tokens
+ * Follows docs/theming/{README,color,shape,typography}.md and UI_GUIDELINES.md.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Official Reference Typeface Tokens */
+  --md-ref-typeface-brand: 'Roboto Flex', system-ui, -apple-system, sans-serif;
+  --md-ref-typeface-plain: 'Roboto Flex', system-ui, -apple-system, sans-serif;
+  --md-ref-typeface-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Official Material Symbols Rounded font for <md-icon> */
+  --md-icon-font: 'Material Symbols Rounded';
+
+  /* Official System Shape Tokens */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Initial Lifted Dark Fallback Tokens (overwritten immediately by HCT 2025 engine) */
+  --md-sys-color-background: #1f1916;
+  --md-sys-color-on-background: #f5e6dc;
+  --md-sys-color-surface: #1f1916;
+  --md-sys-color-surface-dim: #1c1613;
+  --md-sys-color-surface-bright: #433933;
+  --md-sys-color-surface-container-lowest: #191310;
+  --md-sys-color-surface-container-low: #241d19;
+  --md-sys-color-surface-container: #2b231f;
+  --md-sys-color-surface-container-high: #352c27;
+  --md-sys-color-surface-container-highest: #413731;
+  --md-sys-color-on-surface: #f5e6dc;
+  --md-sys-color-surface-variant: #52443b;
+  --md-sys-color-on-surface-variant: #d6c3b6;
+
+  --md-sys-color-outline: #9e8d81;
+  --md-sys-color-outline-variant: #52443b;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-surface-tint: #ffb77c;
+
+  --md-sys-color-inverse-surface: #f5e6dc;
+  --md-sys-color-inverse-on-surface: #332b26;
+  --md-sys-color-inverse-primary: #8e4e00;
+
+  --md-sys-color-primary: #ffb77c;
+  --md-sys-color-on-primary: #4c2700;
+  --md-sys-color-primary-container: #6d3a00;
+  --md-sys-color-on-primary-container: #ffdcc2;
+
+  --md-sys-color-secondary: #e2c0a6;
+  --md-sys-color-on-secondary: #412c19;
+  --md-sys-color-secondary-container: #5a422e;
+  --md-sys-color-on-secondary-container: #ffdcc2;
+
+  --md-sys-color-tertiary: #c4cc95;
+  --md-sys-color-on-tertiary: #2d340c;
+  --md-sys-color-tertiary-container: #434b21;
+  --md-sys-color-on-tertiary-container: #e0e8af;
+
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+
+  /* Expressive layout metrics */
+  --mog-floating-toolbar-offset: 16px;
+  --mog-floating-toolbar-padding: 8px;
+  --mog-button-group-connected-space: 2px;
+
+  /* Material Web component tokens — M3 Expressive proportions */
+  --md-focus-ring-color: var(--md-sys-color-primary);
+  --md-focus-ring-width: 3px;
+
+  /* Expressive thick rounded slider with sleek vertical pill handle */
+  --md-slider-active-track-color: var(--md-sys-color-primary);
+  --md-slider-inactive-track-color: var(--md-sys-color-surface-container-highest);
+  --md-slider-active-track-height: 10px;
+  --md-slider-inactive-track-height: 10px;
+  --md-slider-active-track-shape: var(--md-sys-shape-corner-full);
+  --md-slider-inactive-track-shape: var(--md-sys-shape-corner-full);
+  --md-slider-handle-color: var(--md-sys-color-primary);
+  --md-slider-handle-width: 6px;
+  --md-slider-handle-height: 24px;
+  --md-slider-handle-shape: var(--md-sys-shape-corner-full);
+  --md-slider-state-layer-size: 36px;
+
+  --md-linear-progress-track-shape: var(--md-sys-shape-corner-full);
+  --md-linear-progress-track-height: 6px;
+  --md-linear-progress-active-indicator-height: 6px;
+}
