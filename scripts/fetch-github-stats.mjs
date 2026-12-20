@@ -12,7 +12,6 @@ import { fileURLToPath } from 'node:url';
 
 const USERNAME = process.env.GITHUB_USERNAME || 'mog30';
 const TOKEN = process.env.GITHUB_TOKEN;
-const FEATURED_REPOS = ['OriginWallpaper', 'PulseLane'];
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = resolve(__dirname, '../public/data/github-stats.json');
@@ -94,12 +93,28 @@ async function fetchRecentCommits() {
     ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
   };
 
+  let repos = ['OriginWallpaper', 'PulseLane', 'bio.mog30.github.io'];
+  try {
+    const reposRes = await fetch(
+      `https://api.github.com/users/${USERNAME}/repos?type=owner&sort=pushed&direction=desc&per_page=8`,
+      { headers },
+    );
+    if (reposRes.ok) {
+      const repoList = await reposRes.json();
+      if (Array.isArray(repoList) && repoList.length > 0) {
+        repos = repoList.filter((r) => !r.fork).map((r) => r.name);
+      }
+    }
+  } catch {
+    // Keep default repo list if listing fails
+  }
+
   const commits = [];
 
-  for (const repo of FEATURED_REPOS) {
+  for (const repo of repos) {
     try {
       const res = await fetch(
-        `https://api.github.com/repos/${USERNAME}/${repo}/commits?per_page=5`,
+        `https://api.github.com/repos/${USERNAME}/${repo}/commits?per_page=4`,
         { headers },
       );
       if (!res.ok) continue;
