@@ -139,8 +139,8 @@ export const CONTACTS: ContactLink[] = [
   {
     id: 'discord',
     label: 'Discord',
-    handle: 'mog30_discord',
-    copyValue: 'mog30_discord',
+    handle: 'mog30',
+    copyValue: 'mog30',
     icon: 'forum',
   },
 ];
