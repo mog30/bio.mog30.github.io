@@ -190,7 +190,7 @@ export function AudioPlayerSheet({
                   {track.title}
                 </p>
                 <p className="md-typescale-body-small m-0 truncate text-on-surface-variant">
-                  {track.artist}
+                  {track.artist} · {track.album}
                 </p>
                 <p className="m-0 mt-1 font-mono text-[11px] text-on-surface-variant tnum">
                   {formatSec(currentTime)} / {formatSec(duration)}
@@ -281,6 +281,9 @@ export function AudioPlayerSheet({
                     >
                       <md-ripple />
                       <span className="flex min-w-0 items-center gap-2">
+                        <span className="w-5 shrink-0 font-mono text-[11px] opacity-65 tnum">
+                          {item.number}
+                        </span>
                         <md-icon
                           data-filled={active ? 'true' : 'false'}
                           style={{ '--md-icon-size': '18px' } as CSSProperties}
